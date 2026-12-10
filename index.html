@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07110b">
+<title>GP_VEGA Store</title>
+<style>
+:root{--bg:#070b08;--panel:#101a13;--panel2:#142219;--line:#263b2c;--green:#42e477;--green2:#1ca34b;--muted:#a7b7aa;--white:#f3fff5;--gold:#f5cf68}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#173d25 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{width:min(100% - 28px,700px);margin:auto}
+.top{padding:19px 0 12px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:1px;font-size:21px}.brand span{color:var(--green)}.tag{border:1px solid #27653b;color:var(--green);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.8px}
+.completed{margin:8px 0 15px;text-align:center;padding:15px;border:1px solid #27653b;border-radius:16px;background:linear-gradient(120deg,#102719,#0c160f)}.completed small{display:block;color:var(--muted);font-weight:800;letter-spacing:1px;font-size:10px}.completed strong{display:block;color:var(--green);font-size:30px;line-height:1.2}.completed span{font-size:11px;color:var(--muted)}
+.hero{padding:23px 20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#14271a,#0c130e 70%);position:relative;overflow:hidden}.hero:after{content:"💎";position:absolute;right:18px;top:26px;font-size:66px;opacity:.16;transform:rotate(-14deg)}.eyebrow{color:var(--green);font-size:11px;font-weight:850;letter-spacing:1.6px}.hero h1{font-size:29px;line-height:1.12;margin:8px 0}.hero p{color:var(--muted);margin:8px 0 0;max-width:390px;font-size:13px}
+.section{margin:22px 0}.section h2{font-size:17px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);margin:-5px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pack{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;text-align:left;color:var(--white);cursor:pointer}.pack.active{border-color:var(--green);background:#14291b;box-shadow:0 0 0 1px #42e47733}.pack strong{display:block;font-size:20px}.pack small{color:var(--muted)}.pack .price{color:var(--green);font-weight:800;margin-top:7px;font-size:13px}
+label{display:block;font-size:12px;color:#c7d7ca;font-weight:700;margin:12px 0 6px}input,select{width:100%;background:#0a120c;border:1px solid var(--line);border-radius:11px;padding:13px;color:var(--white);font:inherit;outline:none}input:focus,select:focus{border-color:var(--green)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+button{font:inherit;cursor:pointer}.secondary{background:#17251b;border:1px solid #31543a;color:var(--green);border-radius:10px;padding:11px 13px;font-weight:800}.lookup{display:grid;grid-template-columns:1fr auto;gap:8px}.player-result{display:none;margin-top:9px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#0b130d;font-size:13px}.player-result.warn{border-color:#80662a;color:#f5d98a}
+.notice{font-size:11px;color:var(--muted);margin-top:10px}.summary{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:var(--muted);font-size:13px}.summary b{color:var(--white);text-align:right}.total{border-top:1px solid var(--line);margin-top:7px;padding-top:13px;font-size:16px}.total b{color:var(--green);font-size:20px}
+.primary{width:100%;border:0;border-radius:13px;background:linear-gradient(90deg,var(--green2),var(--green));color:#041008;font-weight:900;padding:15px;font-size:15px;margin-top:14px}.status{display:none;padding:12px;border-radius:12px;background:#132b1b;border:1px solid #27653b;color:#bfffd0;margin-top:12px;font-size:13px}
+.tabs{display:flex;gap:7px;margin:10px 0 12px}.tab{flex:1;border:1px solid var(--line);background:#0b130d;color:var(--muted);border-radius:9px;padding:9px 4px;font-size:12px}.tab.active{border-color:var(--green);color:var(--green);background:#14291b}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0b130d;border:1px solid var(--line);border-radius:11px;padding:10px}.stat strong{display:block;color:var(--green);font-size:21px}.stat small{color:var(--muted);font-size:10px}
+.rank{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.rank:last-child{border:0}.medal{font-size:21px;width:28px}.rank-name{flex:1;font-weight:750}.rank-count{color:var(--green);font-weight:850;font-size:13px}
+.admin{display:none}.admin.show{display:block}.admin-tools{display:grid;gap:10px}.admin-product{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.admin-product strong{font-size:12px}.admin-product input{padding:9px;font-size:12px}.admin-price-editor{display:grid;grid-template-columns:1fr 1fr;gap:9px}.admin-deposit{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#0b130d}.admin-deposit-actions{display:flex;gap:8px;margin-top:9px}.admin-deposit-actions button{flex:1;padding:9px 5px;font-size:12px}.admin-deposit small{color:var(--muted)}.danger-note{color:#ff8585;font-weight:800}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{flex:1}.admin-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.admin-order{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.admin-order select{width:auto;padding:8px;font-size:11px}.order{border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}.pill{display:inline-block;color:#f7d88b;border:1px solid #6d592c;padding:2px 7px;border-radius:99px;font-size:10px}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.support-link{display:block;text-align:center;text-decoration:none;padding:14px 9px;border-radius:12px;border:1px solid var(--line);background:#0b130d;color:var(--white);font-weight:800}.support-link span{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}.support-link.whatsapp{border-color:#27653b;color:var(--green)}
+.foot{border-top:1px solid var(--line);padding:18px 0 28px;color:#829487;font-size:11px;text-align:center}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:30px}.hero h1{font-size:35px}}
+
+.app-header{position:sticky;top:0;z-index:20;background:#07110bf2;backdrop-filter:blur(14px);border-bottom:1px solid #1d3825;gap:8px}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:#9db5a3}
+.header-metric{text-align:center;border:1px solid #27653b;border-radius:11px;padding:4px 7px;min-width:76px;background:#0d1b11;flex:0 0 auto}
+.header-metric b{font-size:16px;color:var(--green);display:flex;align-items:center;justify-content:center;gap:4px;line-height:1.1}.header-metric small{font-size:7px;color:var(--muted);font-weight:800;letter-spacing:.3px}
+.header-wallet{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;border:1px solid #27653b;border-radius:12px;padding:5px 8px;background:#0d1b11;color:var(--white)}.header-wallet:focus{outline:2px solid var(--green)}
+.vg-coin{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:12px;font-weight:1000;color:#8aff9f;background:radial-gradient(circle at 35% 30%,#285b35,#07130a 65%);border:2px solid #45d66c;box-shadow:0 0 12px #27d75b55,inset 0 0 0 2px #102c18}
+.vg-coin.large{width:76px;height:76px;font-size:24px;border-width:3px}
+.screen{display:none;padding-bottom:18px}.screen.active{display:block}
+.bottom-nav{position:fixed;z-index:50;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,700px);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#050d11f5;border:1px solid #27647b;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px #0008;backdrop-filter:blur(14px)}
+.nav-item{border:0;background:transparent;color:#8da2a9;border-radius:18px;padding:8px 3px;display:flex;flex-direction:column;align-items:center;gap:2px}.nav-item>span{font-size:23px;line-height:1.15}.nav-item small{font-size:10px;font-weight:800}.nav-item.active{color:#8af3a4;background:#12301d;box-shadow:inset 0 0 0 1px #3c9d57}
+.nav-vg{font-size:12px!important;font-weight:1000!important;border:1px solid #4be477;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;color:#8aff9f;background:#07130a}
+body{padding-bottom:78px}.foot{padding-bottom:90px}
+.wallet-balance{display:flex;justify-content:space-between;align-items:center;padding:17px;border:1px solid #328e4d;border-radius:17px;background:linear-gradient(130deg,#102b19,#07110b);margin-bottom:14px}
+.wallet-balance small{color:var(--muted);font-weight:800;letter-spacing:1px}.wallet-balance strong{display:block;font-size:31px;color:#f3fff5}.wallet-balance em{font-size:16px;color:var(--green);font-style:normal}.wallet-balance p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px}.wallet-actions button{min-height:48px}
+.deposit-panel{border:1px solid #2d7040;border-radius:14px;padding:14px;margin:14px 0;background:#0b180e}.deposit-panel h3{margin:0 0 8px}.movement-list{margin-top:14px;font-size:12px;color:var(--muted)}.movement{padding:10px 0;border-bottom:1px solid var(--line)}.deposit-status.accepted{color:#8df5a8;border-color:#42e477;background:#102b19}.deposit-status.declined{color:#ff8b8b;border-color:#e34d4d;background:#2b1111}.deposit-status.pending{color:#f5cf68;border-color:#8b7132;background:#241e0c}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.account-links{margin-top:18px;border-top:1px solid var(--line)}
+.account-link{display:flex;align-items:center;gap:13px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--white);text-decoration:none;font-size:21px}.account-link span{display:flex;flex-direction:column;flex:1}.account-link b{font-size:14px}.account-link small{font-size:11px;color:var(--muted)}
+@media(max-width:390px){.brand{font-size:15px}.brand small{font-size:8px}.header-metric{min-width:68px;padding:4px 5px}.header-metric b{font-size:14px}.header-metric small{font-size:6px}.header-wallet{font-size:11px}.vg-coin{width:29px;height:29px}}
+
+.order-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}
+.order-filter{border:1px solid #263b4a;background:#09131e;color:#a9bac8;border-radius:999px;padding:9px 4px;font-size:11px;font-weight:800}
+.order-filter.active{border-color:#2795b8;background:#0b2a3a;color:#8fe2ff}
+.order-card{background:#091521;border:1px solid #172c3d;border-radius:15px;padding:13px;margin:10px 0}
+.order-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.order-id{font-size:12px;color:#9eb1bf;font-weight:800;letter-spacing:.3px}
+.order-status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:850;border:1px solid}
+.order-status.completed{color:#8af0b0;border-color:#32885a;background:#0b2519}
+.order-status.pending{color:#f4d58a;border-color:#806a32;background:#241d0b}
+.order-status.failed{color:#ff9c9c;border-color:#8a4242;background:#2a1113}
+.order-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.order-product{font-size:21px;font-weight:900;line-height:1.2}
+.order-meta{color:#9aabba;font-size:12px;margin-top:5px;overflow-wrap:anywhere}
+.order-detail-btn{border:1px solid #267b9b;background:#0b2b3c;color:#a8e9ff;border-radius:11px;padding:10px 13px;font-size:12px;font-weight:850;flex:0 0 auto}
+.order-extra{display:none;border-top:1px solid #233747;margin-top:11px;padding-top:10px;color:#b4c3ce;font-size:12px;line-height:1.8}
+.order-extra.open{display:block}
+.order-empty{padding:20px 10px;text-align:center;color:var(--muted);font-size:13px}
+
+</style><style>
+body{font-size:var(--fs,15px);background:radial-gradient(ellipse at 50% -15%,var(--glow,#173d25) 0,transparent 42%),var(--bg)!important}
+.app-header,.bottom-nav{background:var(--hdr,#07110bf2)!important}
+input,select,textarea{background:var(--inp,#0a120c)!important;color:var(--white)}
+textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;min-height:80px}
+.secondary{background:var(--panel2)!important;border-color:var(--line)!important}.hero{background:linear-gradient(135deg,var(--panel2),var(--bg) 70%)!important}.pack.active,.admin-deposit,.deposit-panel{background:var(--panel2)!important}
+[data-theme=claro] .primary{color:#fff}
+.hbtn{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--white);display:grid;place-items:center;font-size:17px;padding:0;overflow:hidden}.hbtn img,.pf-av img{width:100%;height:100%;object-fit:cover}
+@media(max-width:440px){.header-metric{display:none}}
+.char{position:absolute;right:0;bottom:0;width:48%;height:115%;background-repeat:no-repeat;background-position:bottom right;background-size:contain;opacity:.5;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.char[data-char=kelly]{background-image:var(--kelly,none),url(kelly.png)}.char[data-char=ayato]{background-image:var(--ayato,none),url(ayato.png)}
+.hero,.pf-card,.wallet-card{position:relative;overflow:hidden}.hero>:not(.char),.pf-card>:not(.char),.wallet-card>:not(.char){position:relative;z-index:1}
+#themePop{display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(92vw,360px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;z-index:60;box-shadow:0 12px 40px #000a}#themePop.on{display:block}
+#themePop b,.grp{font-size:11px;letter-spacing:.12em;color:var(--muted)}.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.tg button,.fs button{background:transparent;border:1px solid transparent;color:var(--white);border-radius:12px;padding:8px 2px;display:grid;justify-items:center;gap:5px;font-size:12px;font-weight:700}.tg button.on,.fs button.on{border-color:var(--green)}.tg i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 -6px 10px #0006,inset 0 5px 8px #fff5}
+#themePop .more{width:100%;background:transparent;border:0;border-top:1px solid var(--line);color:var(--green);padding:11px 0 2px;font-weight:700}
+.pf-card{display:flex;gap:14px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--panel2),var(--panel))}
+.pf-av{width:78px;height:78px;flex:none;border-radius:50%;background:var(--green2);display:grid;place-items:center;font-size:38px;overflow:hidden;border:3px solid var(--line)}.pf-av.big{margin:0 auto 10px;width:96px;height:96px}
+.pf-info{min-width:0}.pf-info h2{margin:0;font-size:22px}.pf-info small{color:var(--muted);word-break:break-all}.pf-btns{display:flex;gap:8px;margin-top:10px}.gold{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#241700;border:0;border-radius:10px;padding:10px 12px;font-weight:900}
+.ref-strip{display:flex;align-items:center;gap:8px;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.ref-strip div{flex:1;min-width:0}.ref-strip small{display:block;font-size:10px;letter-spacing:.1em;color:var(--muted)}.ref-strip b{font-size:22px;letter-spacing:.12em}
+.grp{margin:18px 4px 8px}.list{padding:0 4px}.li{display:flex;align-items:center;gap:13px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--white);padding:13px 8px;text-align:left;font-size:20px}.li:last-child{border-bottom:0}.li i{font-style:normal;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:18px;flex:none}.li span{flex:1;display:flex;flex-direction:column}.li b{font-size:15px}.li small{font-size:12px;color:var(--muted)}
+.logout{display:block;margin:22px auto 10px;background:transparent;border:0;color:#ff6b7f;font-weight:800;font-size:15px}
+.pv-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pv-head h2{margin:0}.av-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.av-grid button{font-size:24px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 0}
+.fav{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.fav small{margin-left:auto;color:var(--muted)}.star,.lnk{background:transparent;border:0;color:var(--gold,#f5cf68);font-size:22px;padding:0}.lnk{color:var(--white);font-size:14px;font-weight:700}.star.on{color:#fbbf24}
+.stars{display:flex;gap:4px}.stars button{background:transparent;border:0;font-size:30px;color:var(--muted);padding:0}.stars button.on{color:#fbbf24}.opt{display:flex;flex-wrap:wrap;gap:8px}.opt button{background:var(--panel2);border:1px solid var(--line);color:var(--white);border-radius:11px;padding:10px 12px;font-weight:700}.opt button.on{border-color:var(--green);color:var(--green)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--green);color:var(--white);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:70;max-width:88vw;text-align:center}#toast.on{opacity:1;transform:translateX(-50%)}
+.bottom-nav small,.bottom-nav .nav-item small{text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.live{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--panel2),var(--panel))}
+.live-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.live-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--green);font-weight:900;font-size:12px;letter-spacing:.12em}
+.live-pill i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 var(--green);animation:lv 1.6s infinite}@keyframes lv{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.live-today{padding:7px 12px;border-radius:99px;background:var(--panel);color:var(--green);font-weight:800;font-size:13px}
+.live-num{font-size:46px;font-weight:900;line-height:1.1;margin:12px 0 2px}.live-num small{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.live-last{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.live-last small{display:block;color:var(--muted)}.live-ok{background:var(--green2);color:#fff;font-weight:800;font-size:12px;padding:6px 11px;border-radius:99px;white-space:nowrap}
+[data-act=simref]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#173d25,#050805 65%);color:#f3fff5;transition:opacity .5s,visibility .5s}
+#intro.off{opacity:0;visibility:hidden}
+#intro .gem{font-size:64px;animation:flota 2s ease-in-out infinite}
+#intro h1{margin:0;font-size:clamp(36px,12vw,64px);letter-spacing:2px;text-shadow:0 0 24px #42e47788;animation:sube .9s both}
+#intro h1 span{color:#42e477}
+#intro p{margin:0;color:#a7b7aa;letter-spacing:5px;font-size:12px;animation:sube .9s .3s both}
+#intro button{margin-top:18px;border:0;border-radius:99px;padding:15px 52px;font-weight:900;font-size:16px;background:linear-gradient(90deg,#1ca34b,#42e477);color:#041008;animation:sube .9s .6s both}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}}
+@keyframes flota{50%{transform:translateY(-10px)}}
+</style>
+<div id="intro"><div class="gem">💎</div><h1>『GP』<span>VEGA</span></h1><p>RECARGAS DIGITALES</p><button type="button" onclick="this.parentNode.classList.add('off');document.body.style.overflow=''">ENTRAR</button></div>
+<script>document.body.style.overflow='hidden'</script>
+<header class="wrap top app-header">
+<div class="brand">『GP』<span>VEGA</span><small> STORE</small></div>
+<div class="header-metric"><b>⚡ <span id="headerCompleted">0</span></b><small>PEDIDOS</small></div>
+<button class="header-wallet" id="headerWallet" type="button" aria-label="Abrir Wallet"><span class="vg-coin">VG</span><b id="headerBalance">0.00</b></button><button class="hbtn" id="themeBtn" type="button" aria-label="Cambiar tema">🎨</button><button class="hbtn" id="headerAvatar" type="button" aria-label="Mi perfil"></button>
+</header><div id="themePop" role="dialog" aria-label="Tema"></div><div id="toast" role="status"></div>
+<main class="wrap">
+<div class="screen active" id="screen-home"><section class="hero"><div class="eyebrow">RECARGAS DIGITALES</div><h1>Diamantes cuando<br>los necesites. 💎</h1><p>Selecciona tu región, comprueba tu UID y elige el método de pago.</p></section>
+<section class="section"><h2>1. Selecciona tu recarga</h2><p class="hint">El precio cambia automáticamente según el método de pago elegido.</p>
+<div class="row"><div><label for="region">Región del juego</label><select id="region"><option value="EU">Latinoamérica Norte (EU)</option><option value="NA">Norteamérica (NA)</option></select></div><div><label for="currency">Método de pago</label><select id="currency"><option value="SALDO">Saldo móvil</option><option value="TARJETA">Tarjeta / transferencia (CUP)</option><option value="ZELLE">Zelle</option><option value="USDT">USDT (BEP20)</option><option value="MXN">Pesos mexicanos (MXN)</option><option value="MLC">MLC</option><option value="PAYPAL">PayPal</option><option value="VGCOIN">VG Coin</option></select></div></div>
+<div class="grid" id="packs" style="margin-top:12px">
+<button class="pack active" data-index="0"><strong>110 💎</strong><small>Paquete básico</small><div class="price"></div></button>
+<button class="pack" data-index="1"><strong>220 💎</strong><small>Paquete popular</small><div class="price"></div></button>
+<button class="pack" data-index="2"><strong>341 💎</strong><small>Paquete mediano</small><div class="price"></div></button>
+<button class="pack" data-index="3"><strong>572 💎</strong><small>Paquete grande</small><div class="price"></div></button>
+<button class="pack" data-index="4"><strong>1 166 💎</strong><small>Paquete premium</small><div class="price"></div></button>
+<button class="pack" data-index="5"><strong>2 398 💎</strong><small>Paquete mayorista</small><div class="price"></div></button>
+<button class="pack" data-index="6"><strong>4 796 💎</strong><small>Paquete especial</small><div class="price"></div></button>
+<button class="pack" data-index="7"><strong>7 194 💎</strong><small>Paquete especial</small><div class="price"></div></button>
+<button class="pack" data-index="8"><strong>Membresía semanal ⚜️</strong><small>7 días</small><div class="price"></div></button>
+<button class="pack" data-index="9"><strong>Membresía mensual ⚜️</strong><small>30 días</small><div class="price"></div></button>
+<button class="pack" data-index="10"><strong>Pase Booyah ✉️</strong><small>Pase especial</small><div class="price"></div></button>
+</div><p class="notice" id="rateNote"></p></section>
+<section class="section card"><h2>2. Verifica tu cuenta</h2><label for="player">ID de jugador (UID)</label><div class="lookup"><input id="player" inputmode="numeric" placeholder="Introduce tu UID" maxlength="24"><button class="secondary" id="lookupBtn">Consultar</button></div><div class="player-result" id="playerResult"></div><p class="notice">La consulta del apodo real requiere una API autorizada. Esta demo solo valida el formato del UID; no inventa nombres.</p></section>
+<section class="section card"><h2>3. Resumen del pedido</h2><div class="summary"><span>Producto</span><b id="sumProduct">110 diamantes</b></div><div class="summary"><span>Región</span><b id="sumRegion">Latinoamérica Norte (EU)</b></div><div class="summary"><span>UID</span><b id="sumUid">Sin introducir</b></div><div class="summary"><span>Método</span><b id="sumPay">Saldo móvil</b></div><div class="summary total"><span>Total</span><b id="sumTotal">239 CUP</b></div><button class="primary" id="orderBtn">Crear pedido </button><div class="status" id="status" role="status"></div><p class="notice">El pago se confirma por WhatsApp y la recarga se entrega manualmente.</p></section>
+</div><div class="screen" id="screen-orders"><section class="section card"><h2>Actividad de la tienda</h2><p class="hint">Registro local de pedidos de demostración en este dispositivo.</p><div class="tabs"><button class="tab active" data-period="day">Diario</button><button class="tab" data-period="week">Semanal</button><button class="tab" data-period="month">Mensual</button></div><div class="stat-grid"><div class="stat"><strong id="orderCount">0</strong><small>Pedidos</small></div><div class="stat"><strong id="diamondCount">0</strong><small>Diamantes</small></div><div class="stat"><strong id="buyerCount">0</strong><small>UID únicos</small></div></div><div class="order-filters" role="group" aria-label="Filtrar órdenes">
+<button class="order-filter active" data-order-filter="all">Todas</button>
+<button class="order-filter" data-order-filter="completed">Completadas</button>
+<button class="order-filter" data-order-filter="pending">Pendientes</button>
+<button class="order-filter" data-order-filter="failed">Fallidas</button>
+</div><div id="orderList" style="margin-top:12px"></div></section>
+<section class="section card"><h2>🏆 Top 3 recargas del día</h2><p class="hint">Ranking demostrativo por UID y pedidos  registrados en este dispositivo.</p><div id="ranking"></div></section>
+</div><div class="screen" id="screen-account"><section class="section" id="profileApp"></section><section class="section card account-card" style="display:none">
+<h2>Tu cuenta GP_VEGA</h2>
+<div class="auth-tabs"><button class="tab active" data-auth="login">Iniciar sesión</button><button class="tab" data-auth="register">Registrarse</button></div>
+<form id="authForm">
+<label for="accountUser">Usuario</label><input id="accountUser" autocomplete="username" placeholder="Tu usuario" required>
+<label for="accountPass">Contraseña</label><input id="accountPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+<p class="notice" id="authHint">La cuenta real se habilitará al conectar el servidor seguro.</p>
+<button class="primary" type="submit" id="authSubmit">Acceder</button></form>
+<div class="status" id="authStatus"></div>
+<button class="secondary" id="adminToggle" type="button" style="width:100%;margin-top:14px">⚙️ Abrir panel de administración</button><div class="account-links">
+<div class="account-link">📦 <span><b>Órdenes</b><small>Consulta tus compras y recargas</small></span>›</div>
+<div class="account-link">📊 <span><b>Estadísticas</b><small>Actividad de compras</small></span>›</div>
+<button class="account-link" id="accountWalletLink" type="button" style="width:100%;background:transparent;text-align:left;border:0">🪙 <span><b>Wallet VG Coin</b><small>Saldo y movimientos VG</small></span>›</button>
+<div class="account-link">⭐ <span><b>Reseñas</b><small>Próximamente</small></span>›</div>
+<a class="account-link" href="https://wa.me/5359790225" target="_blank" rel="noopener">💬 <span><b>Soporte</b><small>WhatsApp +53 59790225</small></span>›</a>
+</div></section><section class="section card"><h2>Opiniones y soporte</h2><p class="hint">¿Necesitas ayuda o quieres consultar una compra?</p><div class="support-grid"><a class="support-link" href="#" id="reviewsLink">⭐ Reseñas<span>Opina aquí</span></a><a class="support-link whatsapp" href="https://wa.me/5359790225" target="_blank" rel="noopener">WhatsApp<span>+53 59790225 · Soporte</span></a></div></section>
+</div><div class="screen" id="screen-wallet"><section class="section card wallet-card">
+<div class="wallet-balance"><div><small>SALDO DISPONIBLE</small><strong id="walletBalance">0.00 <em>VG</em></strong><p>VG Coin · Moneda interna de GP_VEGA</p></div><span class="vg-coin large">VG</span></div>
+<div class="wallet-actions"><button class="secondary" id="depositToggle">＋ Añadir VG Coin</button><button class="secondary" id="walletHistoryBtn">↔ Movimientos</button></div>
+<div id="depositPanel" class="deposit-panel" hidden><h3>Solicitar depósito</h3>
+<label for="depositAmount">Cantidad solicitada de VG Coin</label><input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="Ej. 10.00">
+<label for="depositMethod">Método</label><select id="depositMethod"><option>Transferencia / saldo móvil</option><option>USDT</option><option>Zelle</option><option>Otro método</option></select>
+<button class="primary" id="depositRequest">Enviar solicitud </button>
+<p class="notice">El VG se acredita cuando el administrador confirma tu pago.</p></div>
+<h2>Resumen de actividad</h2><p class="hint">Consulta tus pedidos  y movimientos VG.</p>
+<div class="stat-grid"><div class="stat"><strong id="walletOrders">0</strong><small>Pedidos registrados</small></div><div class="stat"><strong id="walletSpent">0.00</strong><small>VG Coin utilizado</small></div><div class="stat"><strong id="walletDeposits">0</strong><small>Solicitudes</small></div></div>
+<div id="walletMovements" class="movement-list">Todavía no hay movimientos.</div></section></div><section class="section card admin" id="admin"><h2>⚙️ Administración GP_VEGA</h2><p class="hint">Herramientas locales de demostración. Los cambios solo se guardan en este navegador.</p>
+<div class="stat-grid"><div class="stat"><strong id="adminTotal">0</strong><small>Pedidos</small></div><div class="stat"><strong id="adminPending">0</strong><small>Pendientes</small></div><div class="stat"><strong id="adminCompleted">0</strong><small>Completados</small></div></div>
+<div class="admin-section"><h3>Catálogo y precios</h3><p class="notice">Elige qué tarifa quieres editar. Los importes se guardan como valores de demostración en este navegador.</p><label for="priceMethodSelect">¿Qué precio quieres editar?</label><select id="priceMethodSelect"><option value="SALDO">Saldo móvil (CUP)</option><option value="TARJETA">Tarjeta / transferencia (CUP)</option><option value="ZELLE">Zelle</option><option value="USDT">USDT</option><option value="MXN">MXN</option><option value="MLC">MLC</option><option value="PAYPAL">PayPal</option><option value="VGCOIN">VG Coin</option></select><div id="rateEditor" class="admin-price-editor"></div><div id="adminProducts" class="admin-tools"></div><div class="admin-actions"><button class="secondary" id="saveCatalog">Guardar catálogo</button><button class="secondary" id="resetCatalog">Restablecer</button></div><div class="status" id="catalogStatus"></div></div>
+<div class="admin-section"><h3>Solicitudes de depósito</h3><p class="notice">Aprueba o declina solicitudes . Al aprobar, se acredita VG Coin ficticio en este navegador.</p><div id="adminDeposits"></div></div><div class="admin-section"><h3>Gestión de pedidos</h3><p class="notice">Puedes cambiar el estado para probar los filtros. No confirma una recarga real.</p><div id="orders"></div></div>
+</section>
+<nav class="bottom-nav" aria-label="Navegación principal">
+<button class="nav-item active" data-screen="home"><span>⌂</span><small>Inicio</small></button>
+<button class="nav-item" data-screen="orders"><span>▤</span><small>Órdenes</small></button>
+<button class="nav-item" data-screen="wallet"><span class="nav-vg">VG</span><small>Wallet</small></button>
+<button class="nav-item" data-screen="account"><span>♙</span><small>Cuenta</small></button></nav>
+<footer class="wrap foot">© GP_VEGA Store · Pagos y recargas confirmados manualmente.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const products=[
+{name:'110 💎',qty:110,saldo:239,card:1000},{name:'220 💎',qty:220,saldo:479,card:2000},
+{name:'341 💎',qty:341,saldo:750,card:3000},{name:'572 💎',qty:572,saldo:1199,card:5000},
+{name:'1 166 💎',qty:1166,saldo:2305,card:9800},{name:'2 398 💎',qty:2398,saldo:4600,card:18500},
+{name:'4 796 💎',qty:4796,saldo:9200,card:37150},{name:'7 194 💎',qty:7194,saldo:13750,card:56000},
+{name:'Membresía semanal ⚜️',qty:0,saldo:650,card:2880},{name:'Membresía mensual ⚜️',qty:0,saldo:3150,card:14000},
+{name:'Pase Booyah ✉️',qty:0,saldo:1130,card:5030}
+];
+const rates={ZELLE:1050,USDT:1140,MXN:52,MLC:400,PAYPAL:1050,VGCOIN:1050};
+const rateDefaults={...rates};
+const catalogKey='gp_catalog_demo_v7';
+const ratesKey='gp_rates_demo_v7';
+try{const savedRates=JSON.parse(localStorage.getItem(ratesKey)||'null');if(savedRates)Object.assign(rates,savedRates)}catch(e){}
+const defaultCatalog=products.map(p=>({saldo:p.saldo,card:p.card,active:true}));
+function loadCatalog(){try{const a=JSON.parse(localStorage.getItem(catalogKey)||'null');if(Array.isArray(a))a.forEach((x,i)=>{if(products[i]&&x){products[i].saldo=Number(x.saldo)||products[i].saldo;products[i].card=Number(x.card)||products[i].card;products[i].active=x.active!==false;}})}catch(e){}}
+loadCatalog();
+const labels={SALDO:'Saldo móvil',TARJETA:'Tarjeta (CUP)',ZELLE:'Zelle',USDT:'USDT (BEP20)',MXN:'MXN',MLC:'MLC',PAYPAL:'PayPal',VGCOIN:'VG Coin'};
+let chosen=0,period='day';
+const regionName=()=>$('region').value==='EU'?'Latinoamérica Norte (EU)':'Norteamérica (NA)';
+const money=(n,dec=0)=>Number(n).toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+function priceFor(p,method){if(method==='SALDO')return {value:p.saldo,text:money(p.saldo)+' CUP'};if(method==='TARJETA')return {value:p.card,text:money(p.card)+' CUP'};if(rates[method]>0){let n=p.card/rates[method];return {value:n,text:money(n,2)+' '+(method==='VGCOIN'?'VG':method==='MXN'?'MXN':method)}}return null}
+function currentPrice(){return priceFor(products[chosen],$('currency').value)}
+function update(){const p=products[chosen],m=$('currency').value,pr=currentPrice();$('sumProduct').textContent=p.name;$('sumRegion').textContent=regionName();$('sumUid').textContent=$('player').value.trim()||'Sin introducir';$('sumPay').textContent=labels[m];$('sumTotal').textContent=pr?pr.text:'Precio pendiente de configurar';document.querySelectorAll('.pack').forEach((b,i)=>{const x=priceFor(products[i],m);b.hidden=products[i].active===false;b.querySelector('.price').textContent=x?x.text:'Precio pendiente de configurar';});$('rateNote').textContent=(rates[m]?'Conversión aplicada al precio de tarjeta: 1 '+(m==='MXN'?'MXN':m)+' = '+rates[m]+' CUP.':(m==='MLC'||m==='PAYPAL'||m==='VGCOIN'?'Este método está visible, pero su tarifa está pendiente de que la definas.':'Precios en CUP según la tarifa indicada.'));}
+document.querySelectorAll('.pack').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pack').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=+b.dataset.index;update()}));
+['region','currency','player'].forEach(id=>$(id).addEventListener('input',update));
+$('lookupBtn').addEventListener('click',()=>{const uid=$('player').value.trim(),box=$('playerResult');box.style.display='block';box.className='player-result warn';box.textContent=/^[0-9]{5,24}$/.test(uid)?'Formato de UID válido. El apodo real se mostrará cuando conectemos una API autorizada.':'Introduce un UID numérico válido.';});
+const getOrders=()=>JSON.parse(localStorage.getItem('gp_demo_orders_v3')||'[]');const saveOrders=x=>localStorage.setItem('gp_demo_orders_v3',JSON.stringify(x));
+function inPeriod(iso,p){const d=new Date(iso),now=new Date();if(p==='day')return d.toDateString()===now.toDateString();if(p==='month')return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();const start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()-((start.getDay()+6)%7));return d>=start}
+
+let orderFilter='all';
+function statusInfo(o){
+ const raw=(o.status||'Pendiente').toLowerCase();
+ if(raw.includes('complet')) return {key:'completed',label:'Completada'};
+ if(raw.includes('fall')||raw.includes('error')||raw.includes('cancel')) return {key:'failed',label:'Fallida'};
+ return {key:'pending',label:'Pendiente'};
+}
+function render(){
+ const all=getOrders(),filtered=all.filter(o=>inPeriod(o.iso,period));
+ $('orderCount').textContent=filtered.length;
+ $('diamondCount').textContent=filtered.reduce((a,o)=>a+(Number(o.diamonds)||0),0);
+ $('buyerCount').textContent=new Set(filtered.map(o=>o.uid)).size;
+ const visible=filtered.filter(o=>orderFilter==='all'||statusInfo(o).key===orderFilter);
+ $('orderList').innerHTML=visible.length?visible.map((o,i)=>{
+   const st=statusInfo(o),safeId=String(o.id||'').replace(/[^a-zA-Z0-9_-]/g,'');
+   return `<article class="order-card">
+    <div class="order-card-top"><span class="order-id">${o.id||'Pedido'}</span><span class="order-status ${st.key}">${st.label}</span></div>
+    <div class="order-main"><div><div class="order-product">${o.product||((o.diamonds||0)+' 💎')}</div><div class="order-meta">UID: ${o.uid||'—'}</div><div class="order-meta">${o.iso?new Date(o.iso).toLocaleString('es-ES'):(o.created||'Fecha no disponible')}</div></div>
+    <button class="order-detail-btn" type="button" data-details="${safeId}">Detalles</button></div>
+    <div class="order-extra" id="detail-${safeId}">
+      <b>Región:</b> ${o.region||'—'}<br><b>Método de pago:</b> ${o.pay||'—'}<br><b>Importe:</b> ${o.price||'Pendiente'}<br><b>Estado:</b> ${st.label}
+    </div></article>`;
+ }).join(''):'<div class="order-empty">No hay órdenes en esta categoría y período.</div>';
+ const today=all.filter(o=>inPeriod(o.iso,'day')),counts={};
+ today.forEach(o=>counts[o.uid]=(counts[o.uid]||0)+1);
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,3),medals=['🥇','🥈','🥉'];
+ $('ranking').innerHTML=top.length?top.map(([id,n],i)=>`<div class="rank"><div class="medal">${medals[i]}</div><div class="rank-name">Jugador ${id.slice(0,3)}•••${id.slice(-2)}</div><div class="rank-count">${n} ${n===1?'pedido':'pedidos'}</div></div>`).join(''):'Todavía no hay pedidos  hoy.';
+ if($('admin').classList.contains('show'))$('orders').innerHTML=all.map(o=>`<div class="order"><b>${o.id}</b> · ${o.product} · UID ${o.uid}<br>${o.region} · ${o.pay} · <span class="pill">${statusInfo(o).label}</span></div>`).join('')||'Sin pedidos.';
+ document.querySelectorAll('[data-details]').forEach(btn=>btn.addEventListener('click',()=>{
+   const panel=$('detail-'+btn.dataset.details);if(panel)panel.classList.toggle('open');
+ }));
+}
+document.querySelectorAll('[data-order-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+ orderFilter=btn.dataset.orderFilter;
+ document.querySelectorAll('[data-order-filter]').forEach(x=>x.classList.toggle('active',x===btn));
+ render();
+}));
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');period=b.dataset.period;render()}));
+$('orderBtn').addEventListener('click',()=>{const uid=$('player').value.trim(),p=products[chosen],m=$('currency').value,pr=currentPrice();if(products[chosen].active===false){alert('Este paquete no está disponible.');return}if(!/^[0-9]{5,24}$/.test(uid)){alert('Introduce un UID numérico válido.');return}if(!pr){alert('Este método todavía no tiene una tarifa configurada.');return}if(!confirm('Crear un pedido de DEMOSTRACIÓN. No se cobrará ni se realizará una recarga. ¿Continuar?'))return;const vgCost=m==='VGCOIN'?Number(pr.value)||0:0;if(m==='VGCOIN'&&vgBalance<vgCost){alert('No tienes suficiente VG Coin para este pedido.');return}const now=new Date(),orders=getOrders(),o={id:'GV-'+Date.now().toString().slice(-8),uid,diamonds:p.qty,product:p.name,region:regionName(),pay:labels[m],payMethod:m,price:pr.text,vgSpent:vgCost,status:'Pendiente',iso:now.toISOString()};if(vgCost>0){vgBalance=Math.max(0,vgBalance-vgCost);localStorage.setItem('gp_vg_balance_demo',String(vgBalance));}orders.unshift(o);saveOrders(orders);$('status').style.display='block';$('status').textContent='Pedido demo '+o.id+' registrado localmente. '+(vgCost>0?'Se descontaron '+vgCost.toFixed(2)+' VG Coin. ':'')+'No se ha cobrado ni recargado nada.';render();renderWallet()});
+$('reviewsLink').addEventListener('click',e=>{e.preventDefault();openProfileView('resenas');});
+function renderAdmin(){
+ const all=getOrders();$('adminTotal').textContent=all.length;$('adminPending').textContent=all.filter(o=>statusInfo(o).key==='pending').length;$('adminCompleted').textContent=all.filter(o=>statusInfo(o).key==='completed').length;
+ renderPriceEditor();
+ $('orders').innerHTML=all.map((o,i)=>`<div class="admin-order"><div><b>${o.id||'Pedido'}</b><br>${o.product||'Producto'} · UID ${o.uid||'—'}<br><span class="notice">${o.region||'—'} · ${o.price||'—'}</span></div><select data-order-index="${i}" aria-label="Estado del pedido"><option value="Pendiente" ${statusInfo(o).key==='pending'?'selected':''}>Pendiente</option><option value="Completada" ${statusInfo(o).key==='completed'?'selected':''}>Completada</option><option value="Fallida" ${statusInfo(o).key==='failed'?'selected':''}>Fallida</option></select></div>`).join('')||'<p class="notice">Todavía no hay pedidos.</p>';
+ $('orders').querySelectorAll('[data-order-index]').forEach(sel=>sel.addEventListener('change',()=>{const arr=getOrders(),idx=Number(sel.dataset.orderIndex);if(arr[idx]){arr[idx].status=sel.value;saveOrders(arr);render();renderAdmin();}}));
+ renderAdminDeposits();
+}
+function renderPriceEditor(){
+ const method=$('priceMethodSelect').value;
+ const unit=method==='SALDO'||method==='TARJETA'?'CUP':method;
+ $('rateEditor').innerHTML=(method==='SALDO'||method==='TARJETA')?'<p class="notice">Edita el importe de cada paquete directamente en la lista.</p>':`<div><label for="rateValue">Equivalencia de 1 ${unit} en CUP</label><input id="rateValue" type="number" min="0.0001" step="0.01" value="${Number(rates[method]||0)}"></div><div style="align-self:end"><button class="secondary" id="saveRate" type="button">Guardar tasa</button></div>`;
+ $('adminProducts').innerHTML=products.map((p,i)=>{let v=method==='SALDO'?p.saldo:method==='TARJETA'?p.card:(rates[method]>0?p.card/rates[method]:0);return `<div class="admin-product"><strong>${p.name}</strong><input type="number" min="0.01" step="0.01" aria-label="Precio ${unit} ${p.name}" data-edit-price="${method}" data-i="${i}" value="${v?Number(v.toFixed(4)):''}" placeholder="Precio ${unit}"><label style="margin:0;font-size:10px"><input type="checkbox" data-active="${i}" ${p.active===false?'':'checked'} style="width:auto"> Activo</label></div>`}).join('');
+ const saveRate=$('saveRate');if(saveRate)saveRate.addEventListener('click',()=>{const n=Number($('rateValue').value);if(n<=0||!Number.isFinite(n)){alert('Introduce una tasa mayor que cero.');return}rates[method]=n;localStorage.setItem(ratesKey,JSON.stringify(rates));update();renderPriceEditor();$('catalogStatus').style.display='block';$('catalogStatus').textContent='Tasa de '+unit+' guardada: 1 '+unit+' = '+n+' CUP. Las ofertas se recalcularon desde el precio en CUP por transferencia.';});
+ const rateInput=$('rateValue');if(rateInput)rateInput.addEventListener('input',()=>{const n=Number(rateInput.value);if(!(n>0))return;document.querySelectorAll('[data-edit-price]').forEach(inp=>{const pr=products[Number(inp.dataset.i)];inp.value=Number((pr.card/n).toFixed(4));});});
+}
+function renderAdminDeposits(){
+ const list=$('adminDeposits');if(!list)return;
+ list.innerHTML=depositRequests.length?depositRequests.map(d=>`<div class="admin-deposit"><b>${d.id}</b> · ${d.amount} VG<br><small>${d.method} · ${new Date(d.iso).toLocaleString('es-ES')}</small><br><span class="pill deposit-status ${d.status==='Aceptado'?'accepted':d.status==='Declinado'?'declined':'pending'}">${d.status||'Pendiente'}</span>${(d.status||'Pendiente')==='Pendiente'?`<div class="admin-deposit-actions"><button class="primary" type="button" data-deposit-approve="${d.id}">Aceptar</button><button class="secondary" type="button" data-deposit-decline="${d.id}">Declinar</button></div>`:''}</div>`).join(''):'<p class="notice">No hay solicitudes de depósito.</p>';
+ list.querySelectorAll('[data-deposit-approve]').forEach(b=>b.addEventListener('click',()=>reviewDeposit(b.dataset.depositApprove,'Aceptado')));
+ list.querySelectorAll('[data-deposit-decline]').forEach(b=>b.addEventListener('click',()=>reviewDeposit(b.dataset.depositDecline,'Declinado')));
+}
+function reviewDeposit(id,status){
+ const d=depositRequests.find(x=>x.id===id);if(!d||d.status&&d.status!=='Pendiente')return;
+ d.status=status;d.reviewedAt=new Date().toISOString();if(status==='Aceptado'){vgBalance+=Number(d.amount);localStorage.setItem('gp_vg_balance_demo',String(vgBalance));d.credited=true;}
+ localStorage.setItem('gp_vg_deposits_demo',JSON.stringify(depositRequests));renderWallet();renderAdminDeposits();
+}
+$('priceMethodSelect').addEventListener('change',renderPriceEditor);
+$('saveCatalog').addEventListener('click',()=>{document.querySelectorAll('[data-edit-price]').forEach(inp=>{const i=Number(inp.dataset.i),v=Number(inp.value),m=inp.dataset.editPrice;if(v>0&&Number.isFinite(v)){if(m==='SALDO')products[i].saldo=v;else if(m==='TARJETA')products[i].card=v;else if(rates[m]>0)products[i].card=v*rates[m];}});document.querySelectorAll('[data-active]').forEach(inp=>products[Number(inp.dataset.active)].active=inp.checked);localStorage.setItem(catalogKey,JSON.stringify(products.map(p=>({saldo:p.saldo,card:p.card,active:p.active!==false}))));update();renderAdmin();$('catalogStatus').style.display='block';$('catalogStatus').textContent='Precios demo guardados en este dispositivo.';});
+$('resetCatalog').addEventListener('click',()=>{products.forEach((p,i)=>Object.assign(p,defaultCatalog[i]));Object.assign(rates,rateDefaults);localStorage.removeItem(catalogKey);localStorage.removeItem(ratesKey);update();renderAdmin();$('catalogStatus').style.display='block';$('catalogStatus').textContent='Precios y tasas restablecidos.';});
+$('adminToggle').addEventListener('click',()=>{const panel=$('admin');panel.classList.toggle('show');$('adminToggle').textContent=panel.classList.contains('show')?'Cerrar panel de administración':'⚙️ Abrir panel de administración';if(panel.classList.contains('show')){renderAdmin();panel.scrollIntoView({behavior:'smooth',block:'start'});}});
+update();render();
+
+document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');$('screen-'+btn.dataset.screen).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+}));
+let vgBalance=Number(localStorage.getItem('gp_vg_balance_demo')||0);
+let depositRequests=JSON.parse(localStorage.getItem('gp_vg_deposits_demo')||'[]');
+function openWallet(){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.screen==='wallet'));document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('screen-wallet').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});renderWallet();}
+$('headerWallet').addEventListener('click',openWallet);$('accountWalletLink').addEventListener('click',openWallet);
+function renderWallet(){
+ $('headerBalance').textContent=vgBalance.toFixed(2);$('walletBalance').innerHTML=vgBalance.toFixed(2)+' <em>VG</em>';
+ const all=getOrders();$('walletOrders').textContent=all.length;$('walletSpent').textContent=all.reduce((sum,o)=>sum+(Number(o.vgSpent)||0),0).toFixed(2);$('walletDeposits').textContent=depositRequests.length;
+ $('walletMovements').innerHTML=depositRequests.length?depositRequests.map(d=>`<div class="movement"><b>Depósito ${d.id}</b><br>${d.amount} VG · ${d.method}<br><span class="pill deposit-status ${d.status==='Aceptado'?'accepted':d.status==='Declinado'?'declined':'pending'}">${d.status||'Pendiente'}</span><br><small>${new Date(d.iso).toLocaleString('es-ES')}${d.reviewedAt?' · Revisado: '+new Date(d.reviewedAt).toLocaleString('es-ES'):''}</small></div>`).join(''):'Todavía no hay movimientos.';
+}
+$('depositToggle').addEventListener('click',()=>{$('depositPanel').hidden=!$('depositPanel').hidden});
+$('walletHistoryBtn').addEventListener('click',()=>{$('walletMovements').scrollIntoView({behavior:'smooth',block:'center'})});
+$('depositRequest').addEventListener('click',()=>{
+ const amount=Number($('depositAmount').value);if(!Number.isFinite(amount)||amount<=0){alert('Introduce una cantidad válida de VG Coin.');return}
+ const d={id:'VG-'+Date.now().toString().slice(-7),amount:amount.toFixed(2),method:$('depositMethod').value,iso:new Date().toISOString(),status:'Pendiente'};
+ depositRequests.unshift(d);localStorage.setItem('gp_vg_deposits_demo',JSON.stringify(depositRequests));$('depositAmount').value='';
+ alert('Solicitud  creada. Queda pendiente de revisión en el panel demo.');renderWallet();if($('admin').classList.contains('show'))renderAdminDeposits();
+});
+let authMode='login';
+document.querySelectorAll('[data-auth]').forEach(btn=>btn.addEventListener('click',()=>{
+ authMode=btn.dataset.auth;document.querySelectorAll('[data-auth]').forEach(x=>x.classList.toggle('active',x===btn));
+ $('authSubmit').textContent=authMode==='login'?'Acceder':'Crear cuenta';
+ $('authHint').textContent=authMode==='login'?'La cuenta real se habilitará al conectar el servidor seguro.':'Registro visual de demostración; no se crea una cuenta real.';
+ $('accountPass').autocomplete=authMode==='login'?'current-password':'new-password';
+}));
+$('authForm').addEventListener('submit',e=>{e.preventDefault();$('authStatus').style.display='block';$('authStatus').textContent=authMode==='login'?'Inicio de sesión de muestra: todavía no existe autenticación real.':'Registro de muestra: la cuenta se podrá crear cuando conectemos un backend seguro.';});
+const originalRender=render;
+render=function(){originalRender();$('headerCompleted').textContent=getOrders().length;renderWallet();if($('admin').classList.contains('show'))renderAdmin()};
+render();
+
+/* ===== V11: perfil, temas, referidos, reseñas, personajes ===== */
+const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('No se pudo guardar (almacenamiento lleno).');return false}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2300)}
+const hs=s=>{let a=3735928559,b=1103547991;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return(a>>>0).toString(16)+(b>>>0).toString(16)};
+const THEMES={
+verde:{n:'Verde',sw:'#1ca34b',bg:'#070b08',panel:'#101a13',panel2:'#142219',line:'#263b2c',green:'#42e477',green2:'#1ca34b',muted:'#a7b7aa',white:'#f3fff5',inp:'#0a120c',hdr:'#07110bf2',glow:'#173d25'},
+claro:{n:'Claro',sw:'#e8efe9',bg:'#eef4ef',panel:'#ffffff',panel2:'#e8f1ea',line:'#cddad0',green:'#15803d',green2:'#16a34a',muted:'#56665b',white:'#0b1a10',inp:'#f5faf6',hdr:'#ffffffee',glow:'#cfe8d6'},
+oscuro:{n:'Oscuro',sw:'#18181b',bg:'#09090b',panel:'#151517',panel2:'#1c1c20',line:'#2e2e34',green:'#e4e4e7',green2:'#a1a1aa',muted:'#a1a1aa',white:'#fafafa',inp:'#0e0e10',hdr:'#09090bf2',glow:'#26262b'},
+azul:{n:'Azul noche',sw:'#2563eb',bg:'#060b18',panel:'#0e1730',panel2:'#13203f',line:'#233866',green:'#60a5fa',green2:'#2563eb',muted:'#9db0d3',white:'#f1f6ff',inp:'#0a1228',hdr:'#070d1cf2',glow:'#12295c'},
+purpura:{n:'Púrpura',sw:'#9333ea',bg:'#0d0816',panel:'#1a1128',panel2:'#221636',line:'#3b2760',green:'#c084fc',green2:'#9333ea',muted:'#b7a7d3',white:'#fbf5ff',inp:'#130c20',hdr:'#0d0816f2',glow:'#341857'},
+rojo:{n:'Rojo',sw:'#e11d48',bg:'#120708',panel:'#221012',panel2:'#2b1417',line:'#4d2328',green:'#fb7185',green2:'#e11d48',muted:'#d3a7ad',white:'#fff5f6',inp:'#190b0d',hdr:'#120708f2',glow:'#4a1219'}};
+let theme=LS('gp_theme','verde'),fs=LS('gp_fs','15px'),pv=null,rvStars=5;
+function applyTheme(t){if(!THEMES[t])t='verde';theme=t;const r=document.documentElement;for(const[k,v]of Object.entries(THEMES[t]))if(k!=='n'&&k!=='sw')r.style.setProperty('--'+k,v);r.dataset.theme=t;r.style.setProperty('--fs',fs);SV('gp_theme',t);$('themePop').innerHTML='<b>ELIGE TU TEMA</b><div class="tg">'+Object.entries(THEMES).map(([k,T])=>`<button data-t="${k}" class="${k===t?'on':''}"><i style="background:${T.sw}"></i>${T.n}</button>`).join('')+'</div><button class="more" data-more>Más opciones de apariencia ›</button>'}
+function applyChars(){const r=document.documentElement.style;for(const c of['kelly','ayato']){const d=localStorage.getItem('gp_char_'+c);d?r.setProperty('--'+c,'url('+d+')'):r.removeProperty('--'+c)}}
+function resizeImg(file,max,type,cb){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL(type,.85))};im.onerror=()=>toast('Imagen no válida.');im.src=fr.result};fr.readAsDataURL(file)}
+function goScreen(s){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.screen===s));document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('screen-'+s).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+let prof=Object.assign({name:'Invitado',user:'',phone:'',email:'',tg:'',avatar:'🎮',avatarImg:'',pass:''},LS('gp_profile',{}));
+let refCode=LS('gp_refcode',null);if(!refCode){refCode='GP'+Math.random().toString(36).slice(2,7).toUpperCase();SV('gp_refcode',refCode)}
+let refCount=LS('gp_ref_count',0),claimed=LS('gp_ref_claimed',[]),favs=LS('gp_favs',[]);
+{const r=new URLSearchParams(location.search).get('ref');if(r&&r!==refCode&&!LS('gp_ref_by',''))SV('gp_ref_by',r)}
+const rewards=()=>LS('gp_ref_rewards',[{n:5,vg:1},{n:10,vg:5},{n:25,vg:15}]).slice().sort((a,b)=>a.n-b.n);
+const refLink=()=>location.href.split(/[?#]/)[0]+'?ref='+refCode;
+const avHTML=()=>prof.avatarImg?`<img src="${prof.avatarImg}" alt="">`:esc(prof.avatar||'🎮');
+const savep=()=>{SV('gp_profile',prof);$('headerAvatar').innerHTML=avHTML()};
+const GROUPS=[['ACTIVIDAD',[['pedidos','🧾','Pedidos','Tus recargas y su estado'],['favoritos','⭐','Favoritos','Tus paquetes guardados'],['avisos','🔔','Avisos','Novedades de pedidos y depósitos'],['equipo','👥','Mi equipo','Tus referidos y premios']]],
+['DINERO',[['wallet','👛','Wallet',()=>vgBalance.toFixed(2)+' VG'],['depositos','📄','Depósitos','Tus pagos y su estado'],['invita','🎁','Invita y gana','Gana con cada amigo que recargue']]],
+['CUENTA',[['datos','🪪','Datos personales','Nombre, usuario y teléfono'],['acceso','🔑','Métodos de acceso','Correo, Telegram y teléfono'],['seguridad','🛡️','Seguridad','Cambiar contraseña']]],
+['PREFERENCIAS',[['apariencia','🌙','Apariencia',()=>'Tema '+THEMES[theme].n.toLowerCase()+' · color y tamaño de letra'],['moneda','💲','Moneda','En qué moneda ves los precios']]],
+['AYUDA',[['resenas','⭐','Reseñas','Opina sobre tu experiencia'],['whatsapp','💬','Escríbenos por WhatsApp','Respuesta rápida'],['soporte','🎧','Soporte','WhatsApp +53 59790225'],['legal','⚖️','Legal','Términos, reembolsos y privacidad'],['guias','🎓','Ver las guías otra vez','Cómo comprar paso a paso'],['admin','⚙️','Administración','Tasas, precios y solicitudes']]]];
+const home=()=>`<div class="pf-card"><div class="char" data-char="ayato"></div><div class="pf-av">${avHTML()}</div><div class="pf-info"><h2>${esc(prof.name||'Invitado')}</h2><small>${esc(prof.email||(prof.user?'@'+prof.user:'Completa tus datos personales'))}</small><div class="pf-btns"><button class="gold" data-act="go" data-v="avatar">📷 Mi avatar</button><button class="secondary" data-act="shareref" aria-label="Compartir">⤴</button></div></div></div><div class="ref-strip"><div><small>TU CÓDIGO DE INVITACIÓN</small><b>${refCode}</b></div><button class="secondary" data-act="copyref" aria-label="Copiar">⧉</button><button class="secondary" data-act="shareref">Invitar</button></div>`+GROUPS.map(([g,it])=>`<div class="grp">${g}</div><div class="card list">${it.map(([id,ic,t,s])=>`<button class="li" data-act="go" data-v="${id}"><i>${ic}</i><span><b>${t}</b><small>${typeof s==='function'?s():s}</small></span>›</button>`).join('')}</div>`).join('')+'<button class="logout" data-act="logout">⎋ Cerrar sesión</button>';
+const fld=(id,l,v,t='text',ph='')=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" placeholder="${ph}" autocomplete="off">`;
+const team=t=>()=>{const R=rewards(),nx=R.find(r=>r.n>refCount),by=LS('gp_ref_by','');return{t,h:`<div class="ref-strip"><div><small>TU ENLACE</small><b style="font-size:12px;letter-spacing:0;word-break:break-all">${esc(refLink())}</b></div></div><div class="row"><button class="secondary" data-act="copyref">Copiar enlace</button><button class="secondary" data-act="shareref">Compartir</button></div><div class="stat-grid" style="margin-top:12px"><div class="stat"><strong>${refCount}</strong><small>Referidos</small></div><div class="stat"><strong>${nx?nx.n-refCount:0}</strong><small>Para el siguiente premio</small></div></div>${by?'<p class="notice">Llegaste con el código '+esc(by)+'.</p>':''}<h3>Premios</h3>`+(R.length?R.map(r=>`<div class="movement"><b>${r.n} referidos → ${r.vg} VG</b> ${claimed.includes(r.n)?'<span class="pill deposit-status accepted">Reclamado</span>':refCount>=r.n?`<button class="secondary" data-act="claim" data-v="${r.n}">Reclamar</button>`:'<span class="pill">Bloqueado</span>'}</div>`).join(''):'<p class="notice">Aún no hay premios configurados.</p>')+'<button class="secondary" data-act="simref" style="margin-top:12px;width:100%">＋ Simular referido</button><p class="notice">Demo: los referidos solo se cuentan en este dispositivo. Para contarlos entre usuarios hace falta un servidor.</p>'}};
+const VIEWS={
+avatar:()=>({t:'Mi avatar',h:`<div class="pf-av big">${avHTML()}</div><div class="av-grid">${['🎮','🔥','💎','⚡','👑','🐺','🦅','🐉','🎯','🚀','🌟','🥷'].map(x=>`<button data-act="setav" data-v="${x}">${x}</button>`).join('')}</div><label for="pfFile">Subir tu foto</label><input id="pfFile" type="file" accept="image/*">${prof.avatarImg?'<button class="secondary" data-act="delav" style="margin-top:10px">Quitar foto</button>':''}`}),
+favoritos:()=>({t:'Favoritos',h:'<p class="notice">Toca la estrella para guardar un paquete y su nombre para ir a comprarlo.</p>'+products.map((p,i)=>`<div class="fav"><button class="star ${favs.includes(i)?'on':''}" data-act="fav" data-v="${i}">${favs.includes(i)?'★':'☆'}</button><button class="lnk" data-act="buy" data-v="${i}">${p.name}</button><small>${(priceFor(p,$('currency').value)||{}).text||''}</small></div>`).join('')}),
+avisos:()=>{const L=[...getOrders().map(o=>({iso:o.iso,t:'Pedido '+o.id+' · '+o.product,s:statusInfo(o).label})),...depositRequests.map(d=>({iso:d.iso,t:'Depósito '+d.id+' · '+d.amount+' VG',s:d.status||'Pendiente'}))].sort((a,b)=>new Date(b.iso)-new Date(a.iso)).slice(0,15);return{t:'Avisos',h:L.length?L.map(x=>`<div class="movement"><b>${esc(x.t)}</b><br><span class="pill">${esc(x.s)}</span> <small>${new Date(x.iso).toLocaleString('es-ES')}</small></div>`).join(''):'<p class="notice">Todavía no tienes avisos.</p>'}},
+equipo:team('Mi equipo'),invita:team('Invita y gana'),
+datos:()=>({t:'Datos personales',h:fld('pfName','Nombre',prof.name)+fld('pfUser','Usuario',prof.user)+fld('pfPhone','Teléfono',prof.phone,'tel')+'<button class="primary" data-act="savedatos">Guardar</button>'}),
+acceso:()=>({t:'Métodos de acceso',h:fld('pfEmail','Correo',prof.email,'email')+fld('pfTg','Usuario de Telegram',prof.tg,'text','@usuario')+'<button class="primary" data-act="saveacceso">Guardar</button><p class="notice">Demo: el inicio de sesión real con Google, Telegram o correo requiere un servidor.</p>'}),
+seguridad:()=>({t:'Seguridad',h:(prof.pass?fld('pfOld','Contraseña actual','','password'):'<p class="notice">Todavía no tienes contraseña. Crea una.</p>')+fld('pfNew','Nueva contraseña (mín. 6)','','password')+fld('pfNew2','Repite la nueva contraseña','','password')+'<button class="primary" data-act="savepass">'+(prof.pass?'Cambiar contraseña':'Crear contraseña')+'</button><p class="notice">Demo: se guarda solo en este dispositivo. No es seguridad real hasta tener servidor.</p>'}),
+apariencia:()=>({t:'Apariencia',h:'<div class="tg">'+Object.entries(THEMES).map(([k,T])=>`<button data-act="theme" data-v="${k}" class="${k===theme?'on':''}"><i style="background:${T.sw}"></i>${T.n}</button>`).join('')+'</div><label>Tamaño de letra</label><div class="opt">'+[['14px','Pequeño'],['15px','Normal'],['17px','Grande']].map(([v,l])=>`<button data-act="fs" data-v="${v}" class="${v===fs?'on':''}">${l}</button>`).join('')+'</div>'}),
+moneda:()=>({t:'Moneda',h:'<p class="notice">Elige en qué método/moneda ves los precios de la tienda.</p><div class="opt">'+[...$('currency').options].map(o=>`<button data-act="cur" data-v="${o.value}" class="${o.value===$('currency').value?'on':''}">${esc(o.textContent)}</button>`).join('')+'</div>'}),
+resenas:()=>{const R=LS('gp_reviews',[]),avg=R.length?(R.reduce((s,r)=>s+r.stars,0)/R.length).toFixed(1):'—';rvStars=5;return{t:'Reseñas',h:`<div class="stat-grid"><div class="stat"><strong>${avg}</strong><small>Promedio</small></div><div class="stat"><strong>${R.length}</strong><small>Reseñas</small></div></div><label>Tu opinión</label><div class="stars">${[1,2,3,4,5].map(i=>`<button class="on" data-act="star" data-v="${i}">★</button>`).join('')}</div><textarea id="rvText" maxlength="300" placeholder="Cuéntanos cómo fue tu experiencia"></textarea><button class="primary" data-act="sendrv">Publicar reseña</button><div style="margin-top:14px">`+R.map(r=>`<div class="movement"><b>${esc(r.name)}</b> · ${'★'.repeat(r.stars)}<br>${esc(r.text)}<br><small>${new Date(r.iso).toLocaleDateString('es-ES')}</small></div>`).join('')+'</div><p class="notice">Demo: las reseñas solo se ven en este dispositivo.</p>'}},
+soporte:()=>({t:'Soporte',h:'<a class="primary" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/5359790225" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a><p class="notice">WhatsApp +53 59790225. Indica tu ID de pedido para una respuesta más rápida.</p>'}),
+legal:()=>({t:'Legal',h:'<h3>Términos</h3><p class="notice">Texto de ejemplo: sustitúyelo por tus términos reales.</p><h3>Reembolsos</h3><p class="notice">Texto de ejemplo: define aquí tu política de reembolsos.</p><h3>Privacidad y cookies</h3><p class="notice">Esta demo guarda datos solo en tu navegador (localStorage).</p>'}),
+guias:()=>({t:'Guías',h:['Elige tu región y escribe tu UID.','Selecciona el método de pago y el paquete.','Revisa el resumen y crea el pedido.','Sigue su estado en Órdenes y en Avisos.'].map((s,i)=>`<div class="movement"><b>${i+1}.</b> ${s}</div>`).join('')})};
+function renderProfile(){const el=$('profileApp');$('headerAvatar').innerHTML=avHTML();if(!pv)el.innerHTML=home();else{const V=VIEWS[pv]();el.innerHTML=`<div class="pv-head"><button class="hbtn" data-act="back" aria-label="Volver">‹</button><h2>${V.t}</h2></div><div class="card">${V.h}</div>`}}
+const v$=id=>($(id)||{}).value||'';
+const ACT={
+back(){pv=null;renderProfile();window.scrollTo(0,0)},
+go(v){if(v==='pedidos')return goScreen('orders');if(v==='wallet')return openWallet();if(v==='depositos'){openWallet();return setTimeout(()=>$('walletMovements').scrollIntoView({behavior:'smooth',block:'center'}),350)}if(v==='whatsapp')return window.open('https://wa.me/5359790225','_blank','noopener');if(v==='admin'){const a=$('admin');if(!a.classList.contains('show'))$('adminToggle').click();else a.scrollIntoView({behavior:'smooth'});return}pv=v;renderProfile();window.scrollTo(0,0)},
+setav(v){prof.avatar=v;prof.avatarImg='';savep();renderProfile()},delav(){prof.avatarImg='';savep();renderProfile()},
+savedatos(){prof.name=v$('pfName').trim().slice(0,40)||'Invitado';prof.user=v$('pfUser').trim().replace(/^@/,'').slice(0,30);prof.phone=v$('pfPhone').trim().slice(0,20);savep();toast('Datos guardados')},
+saveacceso(){prof.email=v$('pfEmail').trim().slice(0,80);prof.tg=v$('pfTg').trim().slice(0,40);savep();toast('Métodos guardados')},
+savepass(){const n=v$('pfNew');if(prof.pass&&hs(v$('pfOld'))!==prof.pass)return toast('La contraseña actual no coincide.');if(n.length<6)return toast('Mínimo 6 caracteres.');if(n!==v$('pfNew2'))return toast('Las contraseñas nuevas no coinciden.');prof.pass=hs(n);savep();toast('Contraseña guardada');renderProfile()},
+theme(v){applyTheme(v);renderProfile()},fs(v){fs=v;SV('gp_fs',v);applyTheme(theme);renderProfile()},
+cur(v){$('currency').value=v;update();renderProfile();toast('Precios en '+(labels[v]||v))},
+fav(v){v=+v;favs=favs.includes(v)?favs.filter(x=>x!==v):[...favs,v];SV('gp_favs',favs);renderProfile()},
+buy(v){goScreen('home');document.querySelectorAll('.pack')[+v].click()},
+star(v,b){rvStars=+v;document.querySelectorAll('[data-act=star]').forEach(x=>x.classList.toggle('on',+x.dataset.v<=rvStars))},
+sendrv(){const t=v$('rvText').trim();if(t.length<3)return toast('Escribe una opinión.');const R=LS('gp_reviews',[]);R.unshift({name:prof.name||'Invitado',stars:rvStars,text:t,iso:new Date().toISOString()});SV('gp_reviews',R.slice(0,50));toast('¡Gracias por tu reseña!');renderProfile()},
+copyref(){const l=refLink();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('Enlace copiado'),()=>prompt('Copia tu enlace:',l))},
+shareref(){if(navigator.share)navigator.share({title:'GP_VEGA Store',text:'Recarga diamantes en GP_VEGA Store',url:refLink()}).catch(()=>{});else ACT.copyref()},
+simref(){refCount++;SV('gp_ref_count',refCount);renderProfile()},
+claim(v){const r=rewards().find(x=>x.n==v);if(!r||refCount<r.n||claimed.includes(r.n))return;claimed.push(r.n);SV('gp_ref_claimed',claimed);vgBalance+=Number(r.vg);localStorage.setItem('gp_vg_balance_demo',String(vgBalance));const now=new Date().toISOString();depositRequests.unshift({id:'RF-'+Date.now().toString().slice(-7),amount:Number(r.vg).toFixed(2),method:'Premio de referidos',iso:now,status:'Aceptado',reviewedAt:now});localStorage.setItem('gp_vg_deposits_demo',JSON.stringify(depositRequests));renderWallet();toast('¡Premio reclamado: '+r.vg+' VG!');renderProfile()},
+logout(){if(!confirm('¿Cerrar sesión? Se borran los datos de perfil de este dispositivo.'))return;prof={name:'Invitado',user:'',phone:'',email:'',tg:'',avatar:'🎮',avatarImg:'',pass:''};savep();pv=null;renderProfile()}};
+$('profileApp').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b.dataset.v,b)});
+$('profileApp').addEventListener('change',e=>{if(e.target.id==='pfFile'&&e.target.files[0])resizeImg(e.target.files[0],160,'image/jpeg',d=>{prof.avatarImg=d;savep();renderProfile()})});
+window.openProfileView=id=>{goScreen('account');pv=id;renderProfile()};
+$('headerAvatar').addEventListener('click',()=>{goScreen('account');pv=null;renderProfile()});
+$('themeBtn').addEventListener('click',e=>{e.stopPropagation();$('themePop').classList.toggle('on')});
+$('themePop').addEventListener('click',e=>{e.stopPropagation();const t=e.target.closest('[data-t]');if(t){applyTheme(t.dataset.t);if(pv==='apariencia')renderProfile();$('themePop').classList.remove('on')}else if(e.target.closest('[data-more]')){$('themePop').classList.remove('on');openProfileView('apariencia')}});
+document.addEventListener('click',()=>$('themePop').classList.remove('on'));
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.screen==='account'){pv=null;renderProfile()}}));
+/* admin: premios y personajes */
+$('admin').insertAdjacentHTML('beforeend','<div class="admin-section"><h3>Premios por referidos</h3><p class="notice">Referidos necesarios · VG Coin que se regalan.</p><div id="rwEditor"></div><div class="admin-actions"><button class="secondary" id="rwAdd" type="button">＋ Añadir premio</button><button class="secondary" id="rwSave" type="button">Guardar premios</button></div></div><div class="admin-section"><h3>Personajes de fondo</h3><p class="notice">Sube PNG/WebP sin fondo. También puedes poner kelly.png y ayato.png junto a index.html.</p><label>Kelly (inicio y wallet)</label><input type="file" accept="image/*" data-ch="kelly"><label>Ayato (perfil)</label><input type="file" accept="image/*" data-ch="ayato"><button class="secondary" id="chReset" type="button" style="margin-top:10px">Quitar imágenes subidas</button></div>');
+let rw=rewards();
+const drawRw=()=>{$('rwEditor').innerHTML=rw.map((r,i)=>`<div class="admin-product" style="grid-template-columns:1fr 1fr auto"><input type="number" min="1" value="${r.n}" data-rn="${i}" aria-label="Referidos"><input type="number" min="0" step="0.01" value="${r.vg}" data-rv="${i}" aria-label="VG Coin"><button class="secondary" data-rd="${i}" type="button">✕</button></div>`).join('')};
+$('rwEditor').addEventListener('input',e=>{const d=e.target.dataset;if(d.rn!==undefined)rw[d.rn].n=+e.target.value;if(d.rv!==undefined)rw[d.rv].vg=+e.target.value});
+$('rwEditor').addEventListener('click',e=>{const b=e.target.closest('[data-rd]');if(b){rw.splice(+b.dataset.rd,1);drawRw()}});
+$('rwAdd').addEventListener('click',()=>{rw.push({n:(rw.length?rw[rw.length-1].n:0)+5,vg:1});drawRw()});
+$('rwSave').addEventListener('click',()=>{rw=rw.filter(r=>r.n>0&&r.vg>=0);SV('gp_ref_rewards',rw);drawRw();renderProfile();toast('Premios guardados')});
+$('admin').addEventListener('change',e=>{const c=e.target.dataset.ch,f=e.target.files&&e.target.files[0];if(c&&f)resizeImg(f,700,'image/webp',d=>{try{localStorage.setItem('gp_char_'+c,d);applyChars();toast('Imagen aplicada')}catch(x){toast('Imagen demasiado pesada')}})});
+$('chReset').addEventListener('click',()=>{localStorage.removeItem('gp_char_kelly');localStorage.removeItem('gp_char_ayato');applyChars();toast('Imágenes quitadas')});
+document.querySelector('.hero').insertAdjacentHTML('afterbegin','<div class="char" data-char="kelly"></div>');
+document.querySelector('.wallet-card').insertAdjacentHTML('afterbegin','<div class="char" data-char="kelly"></div>');
+applyTheme(theme);applyChars();renderProfile();drawRw();
+/* ===== V12: panel EN VIVO ===== */
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const ago=iso=>{const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));return m<1?'ahora mismo':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'};
+$('screen-home').insertAdjacentHTML('beforeend','<section class="live" id="livePanel" aria-label="Recargas en vivo"><div class="live-top"><span class="live-pill"><i></i>EN VIVO</span><span class="live-today" id="liveToday">+0 hoy</span></div><div class="live-num"><span id="liveTotal">0</span><small>recargas entregadas</small></div><div id="liveLast"></div></section>');
+function renderLive(){const done=getOrders().filter(o=>statusInfo(o).key==='completed'),td=new Date().toDateString(),base=Number(LS('gp_live_base',0))||0;
+$('liveTotal').textContent=fmtN(base+done.length);$('liveToday').textContent='+'+fmtN(done.filter(o=>new Date(o.iso).toDateString()===td).length)+' hoy';
+const l=done.slice().sort((a,b)=>new Date(b.iso)-new Date(a.iso))[0];
+$('liveLast').innerHTML=l?`<div class="live-last"><span><b>${esc(l.product)}</b><small>${esc(l.region||'')} · ${ago(l.iso)}</small></span><span class="live-ok">✓ Entregada</span></div>`:'<div class="live-last"><span><b>Aún no hay recargas completadas</b><small>Se mostrarán aquí en cuanto se completen.</small></span></div>'}
+{const _r=render;render=function(){_r();renderLive()}}
+setInterval(()=>renderLive(),30000);
+$('admin').insertAdjacentHTML('beforeend','<div class="admin-section"><h3>Panel en vivo</h3><p class="notice">El panel cuenta las recargas marcadas como Completada. Aquí puedes sumar las recargas hechas antes de usar este contador.</p><label for="liveBase">Recargas anteriores (se suman al total)</label><input id="liveBase" type="number" min="0" step="1" value="'+(Number(LS('gp_live_base',0))||0)+'"><button class="secondary" id="liveSave" type="button" style="margin-top:10px">Guardar</button></div>');
+$('liveSave').addEventListener('click',()=>{const n=Math.max(0,Math.floor(Number($('liveBase').value)||0));SV('gp_live_base',n);renderLive();toast('Contador actualizado')});
+renderLive();
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== SUPABASE: pega aquí tus 2 datos (Project Settings > API) ===== */
+const SUPABASE_URL='PEGA_AQUI_TU_PROJECT_URL';
+const SUPABASE_KEY='PEGA_AQUI_TU_ANON_PUBLIC_KEY';
+(()=>{
+if(!window.supabase||!SUPABASE_URL.startsWith('https://')){toast('Falta configurar Supabase en index.html');return}
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let me=null,isAdmin=false,stats={total:0,today:0,last:null,top:[]};
+const fail=r=>{if(r.error){alert(r.error.message);return true}return false};
+const fresh=id=>{const o=$(id),n=o.cloneNode(true);o.replaceWith(n);return n};
+const need=()=>{if(me)return false;goScreen('account');pv=null;renderProfile();window.scrollTo(0,0);alert('Inicia sesión o regístrate primero.');return true};
+
+/* acceso */
+$('profileApp').insertAdjacentHTML('beforebegin','<section class="section card" id="sbAuth"><h2>Entrar o crear cuenta</h2><label for="sbEmail">Correo</label><input id="sbEmail" type="email" autocomplete="email"><label for="sbPass">Contraseña (mín. 6)</label><input id="sbPass" type="password" autocomplete="current-password"><button class="primary" id="sbIn">Iniciar sesión</button><button class="secondary" id="sbUp" style="width:100%;margin-top:9px">Crear cuenta</button></section>');
+const cred=()=>({email:$('sbEmail').value.trim(),password:$('sbPass').value});
+$('sbIn').onclick=async()=>{if(!fail(await db.auth.signInWithPassword(cred())))toast('Sesión iniciada')};
+$('sbUp').onclick=async()=>{const r=await db.auth.signUp({...cred(),options:{data:{ref_by:LS('gp_ref_by','')},emailRedirectTo:location.href.split(/[?#]/)[0]}});if(!fail(r))toast(r.data.session?'Cuenta creada':'Revisa tu correo para confirmar')};
+
+/* cargar datos */
+async function sync(){
+ const s=(await db.from('gp_settings').select('*')).data||[];
+ for(const{key,value}of s){
+  if(key==='catalog')value.forEach((x,i)=>products[i]&&Object.assign(products[i],x));
+  if(key==='rates')Object.assign(rates,value);
+  if(key==='rewards')SV('gp_ref_rewards',value);
+  if(key==='live_base'){SV('gp_live_base',value);$('liveBase').value=value}
+ }
+ stats=(await db.rpc('gp_public_stats')).data||stats;
+ SV('gp_reviews',((await db.from('gp_reviews').select('*').order('created_at',{ascending:false}).limit(50)).data||[]).map(r=>({name:r.name,stars:r.stars,text:r.body,iso:r.created_at})));
+ let orders=[];depositRequests=[];vgBalance=0;isAdmin=false;refCount=0;claimed=[];
+ if(me){
+  const p=(await db.from('gp_profiles').select('*').eq('id',me.id).single()).data;
+  if(p){vgBalance=Number(p.vg);isAdmin=p.is_admin;refCode=p.ref_code;Object.assign(prof,{name:p.name,user:p.username,phone:p.phone,tg:p.telegram,email:p.email,pass:''})}
+  orders=((await db.from('gp_orders').select('*').order('created_at',{ascending:false}).limit(500)).data||[]).map(o=>({id:o.code,uid:o.uid,diamonds:o.diamonds,product:o.product,region:o.region,pay:o.pay,price:o.price,vgSpent:o.status==='Fallida'?0:Number(o.vg_spent),status:o.status,iso:o.created_at}));
+  depositRequests=((await db.from('gp_deposits').select('*').order('created_at',{ascending:false}).limit(200)).data||[]).map(d=>({id:d.code,amount:Number(d.amount).toFixed(2),method:d.method,status:d.status,iso:d.created_at,reviewedAt:d.reviewed_at}));
+  const m=(await db.rpc('gp_my_refs')).data;if(m){refCount=m.count;claimed=m.claimed}
+ }else Object.assign(prof,{name:'Invitado',user:'',phone:'',tg:'',email:''});
+ saveOrders(orders);
+ $('sbAuth').hidden=!!me;
+ if(!isAdmin)$('admin').classList.remove('show');
+ drawRwDb();update();render();renderProfile();
+}
+const drawRwDb=()=>{rw=rewards();drawRw()};
+db.auth.onAuthStateChange((e,s)=>{if(e==='TOKEN_REFRESHED')return;me=s&&s.user;setTimeout(sync)});
+setInterval(()=>{if(!document.hidden&&!pv&&!$('admin').classList.contains('show'))sync()},45000);
+
+/* estadísticas globales */
+renderLive=function(){const l=stats.last;$('liveTotal').textContent=fmtN((Number(LS('gp_live_base',0))||0)+stats.total);$('liveToday').textContent='+'+fmtN(stats.today)+' hoy';$('liveLast').innerHTML=l?`<div class="live-last"><span><b>${esc(l.product)}</b><small>${esc(l.region)} · ${ago(l.iso)}</small></span><span class="live-ok">✓ Entregada</span></div>`:'<div class="live-last"><span><b>Aún no hay recargas completadas</b></span></div>'};
+const base=render;render=function(){base();$('ranking').innerHTML=stats.top.length?stats.top.map((t,i)=>`<div class="rank"><div class="medal">${['🥇','🥈','🥉'][i]}</div><div class="rank-name">Jugador ${esc(t.player)}</div><div class="rank-count">${t.n} recargas</div></div>`).join(''):'Todavía no hay recargas completadas hoy.'};
+
+/* pedidos y depósitos */
+const ob=fresh('orderBtn');ob.textContent='Crear pedido';
+ob.onclick=async()=>{if(need())return;const uid=$('player').value.trim(),m=$('currency').value;if(!/^[0-9]{5,24}$/.test(uid))return alert('Introduce un UID numérico válido.');if(!confirm(products[chosen].name+' para UID '+uid+'\nTotal: '+currentPrice().text+'\n¿Crear pedido?'))return;ob.disabled=true;const r=await db.rpc('gp_place_order',{p_pack:chosen,p_uid:uid,p_region:regionName(),p_method:m});ob.disabled=false;if(fail(r))return;$('status').style.display='block';$('status').textContent='Pedido '+r.data+' creado. '+(m==='VGCOIN'?'Pagado con VG Coin.':'Envía tu pago por WhatsApp indicando el ID.');await sync()};
+const dep=fresh('depositRequest');dep.textContent='Enviar solicitud';
+dep.onclick=async()=>{if(need())return;const a=Number($('depositAmount').value);if(!(a>0))return alert('Cantidad no válida.');dep.disabled=true;const r=await db.rpc('gp_request_deposit',{p_amount:a,p_method:$('depositMethod').value});dep.disabled=false;if(fail(r))return;$('depositAmount').value='';alert('Solicitud '+r.data+' enviada. Confirma tu pago por WhatsApp.');sync()};
+
+/* perfil */
+const upd=async d=>{if(need())return;if(!fail(await db.from('gp_profiles').update(d).eq('id',me.id))){toast('Guardado');sync()}};
+ACT.savedatos=()=>upd({name:v$('pfName').trim().slice(0,40)||'Invitado',username:v$('pfUser').trim().slice(0,30),phone:v$('pfPhone').trim().slice(0,20)});
+ACT.saveacceso=()=>upd({telegram:v$('pfTg').trim().slice(0,40)});
+ACT.savepass=async()=>{if(need())return;const n=v$('pfNew');if(n.length<6||n!==v$('pfNew2'))return toast('Revisa la contraseña (mín. 6 e iguales).');if(!fail(await db.auth.updateUser({password:n})))toast('Contraseña cambiada')};
+ACT.sendrv=async()=>{if(need())return;const t=v$('rvText').trim();if(t.length<3)return toast('Escribe una opinión.');if(!fail(await db.from('gp_reviews').insert({name:prof.name,stars:rvStars,body:t}))){toast('¡Gracias!');sync()}};
+ACT.claim=async v=>{if(need())return;if(!fail(await db.rpc('gp_claim_reward',{p_n:+v}))){toast('¡Premio reclamado!');sync()}};
+ACT.simref=()=>{};
+ACT.logout=async()=>{if(confirm('¿Cerrar sesión?')){await db.auth.signOut();pv=null}};
+
+/* administración */
+const go=ACT.go;ACT.go=v=>{if(v==='admin'&&!isAdmin)return toast('Solo para el administrador.');go(v)};
+reviewDeposit=async(id,status)=>{if(!fail(await db.rpc('gp_review_deposit',{p_code:id,p_status:status}))){await sync();renderAdmin()}};
+$('orders').addEventListener('change',async e=>{const i=e.target.dataset.orderIndex;if(i===undefined)return;e.stopPropagation();fail(await db.rpc('gp_set_order_status',{p_code:getOrders()[+i].id,p_status:e.target.value}));await sync();renderAdmin()},true);
+const put=async(key,value)=>{if(isAdmin&&!fail(await db.from('gp_settings').upsert({key,value})))toast('Guardado en la nube')};
+const putCat=()=>{put('catalog',products.map(p=>({saldo:p.saldo,card:p.card,active:p.active!==false})));put('rates',rates)};
+$('saveCatalog').addEventListener('click',putCat);$('resetCatalog').addEventListener('click',()=>{products.forEach(p=>p.active=true);putCat()});
+$('rateEditor').addEventListener('click',e=>{if(e.target.id==='saveRate')put('rates',rates)});
+$('rwSave').addEventListener('click',()=>put('rewards',rw));
+$('liveSave').addEventListener('click',()=>put('live_base',Number(LS('gp_live_base',0))));
+})();
+</script>
+</body></html>
